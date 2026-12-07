@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ntounnt — Обследование ЛЭП</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>ntounnt — Обследование ЛЭП</h1>
+    <span id="link">Подключение…</span>
+  </header>
+
+  <div class="controls">
+    <button data-cmd="start" disabled>Старт</button>
+    <button data-cmd="stop" title="Прервать полёт и сесть" disabled>Стоп</button>
+    <button data-cmd="kill" title="Сразу выключить двигатели" disabled>Kill switch</button>
+    <time id="elapsed">00:00</time>
+    <span id="status" role="status">Ждём данные</span>
+  </div>
+  <div id="err" role="alert"></div>
+
+  <main>
+    <section>
+      <h2>Карта <small>aruco_map, м</small></h2>
+      <svg id="map" viewBox="0 0 560 510" role="img" aria-label="Опоры и провода на карте ArUco"></svg>
+      <p class="legend">Синий кружок — точка старта. Серые квадраты — метки ArUco.</p>
+    </section>
+    <section>
+      <h2>Результаты осмотра</h2>
+      <p>Опоры <b id="towers">0 / 3</b> &nbsp; Изоляторы <b id="count">0 / 12</b></p>
+      <table>
+        <thead>
+          <tr><th>№</th><th>Цвет</th><th>Состояние</th></tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+      <p class="totals">Исправны <b id="black">0</b> &nbsp; Износ <b id="brown">0</b> &nbsp; Дефекты <b id="red">0</b></p>
+    </section>
+  </main>
+</body>
+</html>
